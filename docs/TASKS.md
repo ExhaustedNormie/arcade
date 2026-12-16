@@ -32,6 +32,15 @@ Hours used so far: 0 of 40.
 
 ## Week 3 (Dec 28 to Jan 3): art, juice, first Shorts
 
+- [ ] W3-0 (1.0 h) Look test: can code draw and voice the game well enough to skip the asset packs? Run it before W3-1. Tower Raid only. Work on a branch named `look-a` and commit there; do not merge it and do not push.
+    - Feel: at arm's length on a phone, the daily raid reads as one finished flat-art game and not as a prototype. The tower looks like a place worth raiding. The Marine has a clear silhouette. Each alien kind is told apart by its shape as well as its color, and the boss looks like the reason you came. Every number is still the first thing the eye lands on. A kill, a trap and a death each have their own sound, and a player can tell them apart with eyes closed.
+    - Must not happen: a number that is harder to read than on the placeholder build; anything that looks like a character, ship or station from a film or from another game; a pause before the first frame; any sound before the first touch.
+    - Allowed: anything built into the browser. For drawing: Canvas 2D paths, gradients, shadows, and an off-screen canvas to draw a figure once and reuse it. For sound: WebAudio oscillators, noise, filters and envelopes. What both mechanics show (the Marine, aliens, the boss, traps, armor) goes in `src/shell/paint.ts`. Rooms, links and doors go in `src/mechanics/tower/view.ts`. Six synthesized effects (select, kill, armor, trap, death, win) go in a new `src/shell/sound.ts`, imported after the first frame, with the audio context created on the first touch.
+    - Not allowed: image, font or sound files; runtime dependencies; WebGL; any change to rules, generators, solvers, golden hashes or existing tests.
+    - Machine exit: `npm run all` passes, so the 60 kB first-load budget and the 30 kB chunk budget still hold, and the size report still ends with `art and sound 0.0 kB of 300.0 kB (0 files)`.
+    - Owner exit: `npm run build`, then `npm run preview`, open the Network address plus `/tower` on my phone and hold it next to two of the ad screenshots. One ruling: yes or no. A near miss gets one more entry with the same brief and a different model, on a branch named `look-b`. Two entries at most.
+    - Yes: merge the winning branch. W3-1 is dropped and W3-4 shrinks to 0.5 h, which pays for this ticket. W3-2 and W3-3 are rewritten as code-drawn briefs before they start, with Gate Run as a hive trench: walls of generated panels and lights rushing past the road.
+    - No: delete the branches and buy the packs as planned. The hour comes out of W4-7. Either way the plan stays at 40 hours.
 - [ ] W3-1 (0.5 h) One cohesive 2D asset pack and one SFX pack, bought or generated. Check both licences allow commercial web use. Exit: one atlas per mechanic, WebP, under 300 kB per page.
 - [ ] W3-2 (2.5 h) Skin Tower Raid: rooms, links, one sprite per room kind, the Marine. Sprite versions of the helpers go in `src/shell/paint.ts`. Layout stays driven by `cell`.
 - [ ] W3-3 (1.5 h) Skin Gate Run: road, gates, alien packs, the squad.
