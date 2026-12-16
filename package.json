@@ -1,0 +1,26 @@
+{
+  "name": "exhaustednormie-arcade",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "vite --host",
+    "check": "tsc -p tsconfig.logic.json && tsc -p tsconfig.json",
+    "test": "vitest run",
+    "build": "vite build && tsx tools/pages.ts && tsx tools/size.ts",
+    "preview": "vite preview --host",
+    "daily": "tsx tools/daily.ts",
+    "code": "tsx tools/code.ts",
+    "all": "npm run check && npm test && npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
+  }
+}

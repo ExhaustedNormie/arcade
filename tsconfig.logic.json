@@ -1,0 +1,23 @@
+{
+  // The headless project. It compiles the kit and every mechanic's logic
+  // WITHOUT the DOM library, so a stray `document`, `window`, `localStorage`
+  // or canvas type in game logic is a compile error, not a code-review catch.
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "lib": ["ES2022"],
+    "types": [],
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "verbatimModuleSyntax": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "skipLibCheck": true,
+    "noEmit": true
+  },
+  "include": ["src/kit/**/*.ts", "src/mechanics/logics.ts", "src/mechanics/*/*.ts"],
+  "exclude": ["src/**/*.test.ts", "src/mechanics/*/view.ts", "src/mechanics/*/index.ts"]
+}

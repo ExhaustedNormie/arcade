@@ -1,0 +1,7 @@
+{
+  "question": "Next game",
+  "options": [
+    { "name": "Draw the line", "percent": 0 },
+    { "name": "Pull the pin", "percent": 0 }
+  ]
+}
