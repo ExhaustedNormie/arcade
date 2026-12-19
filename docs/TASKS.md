@@ -9,12 +9,13 @@ Hours used so far: 0 of 40.
 ## Week 1 (Wed Dec 16 to Sun Dec 20): new stack live on phones, both mechanics judged
 
 - [x] W1-0 Scaffold: shell, kit, plugin contract, Tower Raid port, Gate Run draft, tests, tools, CI workflow. (Done in the planning session; 80 tests green, first load 15 kB.)
-- [ ] W1-1 (1.0 h) Put the arcade live from its own repository. The Godot original stays in `hive-raid` and moves to `og.exhaustednormie.com`.
+- [x] W1-1 (1.0 h) Put the arcade live from its own repository. The Godot original stays in `hive-raid` and moves to `og.exhaustednormie.com`.
     1. Create an empty public repository `ExhaustedNormie/arcade` on GitHub, with no README and no license.
     2. From this folder: `git push -u origin main`.
     3. In `arcade`: Settings > Pages > Source: GitHub Actions. If the first run failed at the deploy step because Pages was still off, re-run it from the Actions tab.
     4. Move the domain and keep the original at `og.exhaustednormie.com`. In `hive-raid`: Settings > Pages > change the custom domain from `exhaustednormie.com` to `og.exhaustednormie.com` and save. At Namecheap: Advanced DNS > add a CNAME record with host `og` and value `exhaustednormie.github.io`; leave the other records alone. In `arcade`: Settings > Pages > add `exhaustednormie.com`, wait for the DNS check, and tick Enforce HTTPS. Tick it in `hive-raid` too once its check passes. If `og.exhaustednormie.com` shows a 404 after the check passes, re-run the last green run in `hive-raid` (Actions > "Close W1-2: phone smoke test" > Re-run all jobs).
     - Exit: `curl -sI --compressed https://exhaustednormie.com/tower` returns 200 (not 301) with `content-encoding: gzip`; `/gates` and `/1` too; `/nonsense` shows today's raid; desktop DevTools shows 3 requests and under 20 kB for `/tower`; `https://og.exhaustednormie.com` plays the Godot build.
+    - Done Dec 19: the arcade serves `exhaustednormie.com` over HTTPS from its own repository; `/tower`, `/gates` and `/1` return 200; an unknown address shows "No such level" and today's raid; each page makes 3 requests; the Godot original plays at `og.exhaustednormie.com`. Hours for this ticket are not logged yet.
 - [ ] W1-2 (1.0 h) Phone gate. This is the test the stack decision rests on. iPhone Safari, iPhone Chrome, a link opened from the YouTube app, and one borrowed Android from the last 3 to 4 years. On mobile data, first visit and second visit. Record per device: the "first frame" number in the footer, taps and drags register, same level on all devices, and whether Gate Run scrolls without visible stutter for a whole run. Pass: first frame under 2,000 ms cold on every device, and Gate Run smooth on the Android. If it fails, write the numbers under "Questions" and stop.
 - [ ] W1-3 (2.0 h) Tower Raid: play 20 dailies on a phone (`npm run daily -- --mechanic=tower --days=20 --verbose` shows them). Write down what feels dull or unfair. Tune the constants at the top of `src/mechanics/tower/generator.ts`, bump `GEN_VERSION`, re-record the golden hash.
 - [ ] W1-4 (2.0 h) Gate Run: play 20 dailies on a phone. Rule on the four open questions in `docs/RULES.md` section 3 and write the rulings there. Tune `src/mechanics/gates/generator.ts` and the speed constants in `view.ts`, bump `GEN_VERSION`, re-record the golden hash. Exit: a yes or no on "Gate Run is fun enough to launch with". If no, see the cut list.
@@ -86,3 +87,4 @@ Hours used so far: 0 of 40.
 (Claude Code: add blocked or out-of-scope items here instead of building them.)
 
 - W2-4: which page counter? It must count two events per path, weigh under 5 kB and need no cookie banner.
+- Before launch the heading shows a negative daily number ("#-27" on Dec 19), because Daily #1 is Jan 16. Should days before launch say "Preview" instead, so stranger tests and early shares do not show a negative number?
